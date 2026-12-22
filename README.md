@@ -31,7 +31,7 @@ variance far more than it rewards raw return.
 2. Grid/market-making: spread-aware fills plus unknown fees eat the edge;
    inventory builds into a falling market.
 3. Low-exposure dip-buying (chosen): buy $600 tranches only when price is
-   below EMA48(15m)*0.995 with RSI14 < 45, max $1,800 per asset and
+   below EMA48(15m) with RSI14 < 50, max $1,800 per asset and
    $4,500 total (~4.5% of paper equity), take profit +0.8%, stop -1.2%,
    20-minute cooldown per asset, flatten 30 minutes before the deadline.
    Small steady gains with tiny drawdown fit the scoring function; the

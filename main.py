@@ -25,7 +25,7 @@ STRATEGY_CARD = {
     "assets": ["BTC-USD", "ETH-USD", "SOL-USD"],
     "max_total_exposure_usd": 4500,
     "tranche_usd": 600,
-    "entry": "price < EMA48(15m) * 0.995 and RSI14 < 45",
+    "entry": "price < EMA48(15m) and RSI14 < 50",
     "take_profit_pct": 0.8,
     "stop_loss_pct": -1.2,
     "flatten_before_deadline_min": 30,

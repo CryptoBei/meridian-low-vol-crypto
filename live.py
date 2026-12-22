@@ -142,7 +142,7 @@ def main() -> int:
                 if now >= FLATTEN_AT:
                     continue
                 held = abs(float(p["market_value"])) if p else 0.0
-                dip = closes[-1] < ema(closes, 48) * 0.995 and rsi(closes) < 45
+                dip = closes[-1] < ema(closes, 48) and rsi(closes) < 50
                 cooled = now.timestamp() - state["last_buy"].get(symbol, 0) > 1200
                 if dip and cooled and held + TRANCHE <= MAX_PER_ASSET and total + TRANCHE <= MAX_TOTAL:
                     place(state, symbol, "buy", TRANCHE)
