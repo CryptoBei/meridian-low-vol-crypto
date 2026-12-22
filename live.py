@@ -59,10 +59,13 @@ def call(method: str, path: str, body: dict | None = None) -> dict:
 
 
 def klines(symbol: str) -> list[float]:
-    url = f"https://api.binance.com/api/v3/klines?symbol={symbol}&interval=15m&limit=96"
+    # Coinbase public candles: [time, low, high, open, close, volume], newest first.
+    product = symbol.replace("USDT", "-USD")
+    url = f"https://api.exchange.coinbase.com/products/{product}/candles?granularity=900"
     req = urllib.request.Request(url, headers={"User-Agent": "meridian-bot/1.0"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        return [float(k[4]) for k in json.load(r)]
+        rows = json.load(r)
+    return [float(k[4]) for k in reversed(rows[:96])]
 
 
 def ema(values: list[float], n: int) -> float:
